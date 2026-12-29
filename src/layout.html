@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e7f4f2"><title>万物皆可捏 · 脆皮手作</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="s-ar" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="s-tune" viewBox="0 0 24 24"><path d="M2 7h3m7 0h10M2 17h10m7 0h3"/><circle cx="8.5" cy="7" r="3"/><circle cx="15.5" cy="17" r="3"/></symbol>
+<symbol id="s-full" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="s-small" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+<symbol id="s-off" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="s-on" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="s-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="s-re" viewBox="0 0 24 24"><path d="M4 4v6h6M4 9a8.5 8.5 0 1 1 0 6"/></symbol>
+<symbol id="s-x" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="s-burst" viewBox="0 0 24 24"><path d="m2 11 5-1-2-6 6 4 5-6-1 7 7 1-5 4 3 6-7-3-4 5v-6l-7-1 4-2z"/></symbol>
+</defs></svg>
+<div id="app">
+<div id="wash"></div><div id="noise"></div>
+<header class="fade">
+<div class="brand"><svg viewBox="0 0 48 48" class="brandmark" aria-hidden="true">
+<path d="M23 42C14 37 10 25 16 15L25 3Q36 17 33 26Q32 35 23 42Z" fill="#6cad9d"/>
+<path d="M23 42Q4 44 3 21Q20 20 23 42Z" fill="#317b73"/><path d="M25 42Q26 24 45 20Q44 40 25 42Z" fill="#469d92"/><path d="M39 2q0 6 6 7-6 1-6 7-1-6-7-7 6-1 7-7" fill="#ce9d4d"/></svg><strong>万物皆可捏</strong></div>
+<div class="actions">
+<button class="round" id="sound" title="关闭音效" aria-pressed="true" aria-label="音效"><svg><use href="#s-on"/></svg></button>
+<button class="round" id="focus" title="沉浸模式" aria-pressed="false" aria-label="沉浸模式"><svg><use href="#s-full"/></svg></button>
+<button class="tuner" id="tune"><svg><use href="#s-tune"/></svg>调配</button></div>
+</header>
+<button id="leave" class="round" title="退出沉浸" aria-label="退出沉浸" hidden><svg><use href="#s-small"/></svg></button>
+<main><div class="field">
+ <div class="frame" id="frame">
+ <div role="button" aria-label="按住或滑动" tabindex="0" id="surface">
+ <div id="layer"><canvas id="toy" width="720" height="720"></canvas><canvas id="slime" hidden></canvas><canvas id="extras"></canvas><canvas id="bits"></canvas><canvas id="wrap"></canvas></div></div>
+ <button class="round arrow fade" id="prev" aria-label="上一款"><svg><use href="#s-ar"/></svg></button>
+ <button class="round arrow fade" id="next" aria-label="下一款"><svg><use href="#s-ar"/></svg></button>
+ </div></div>
+ <div class="caption fade" aria-live="polite"><h1 id="name">冰封铃兰</h1><div class="line"><span id="tip">正在准备捏捏…</span></div></div>
+</main>
+<footer class="fade">
+ <div class="dock">
+ <button id="book"><svg><use href="#s-grid"/></svg>图鉴</button>
+ <i></i><div class="items" id="items" aria-label="横向滑动选择捏捏"></div><i></i>
+ <button id="reset" aria-label="重置这一款"><svg><use href="#s-re"/></svg>重置</button>
+ </div>
+</footer>
+<button id="smash" class="fade" title="直接进入揉捏"><svg><use href="#s-burst"/></svg><span>一键捏碎</span></button>
+</div>
+<dialog id="catalog" aria-label="捏捏图鉴">
+ <div class="head"><h2>捏捏图鉴 <small>13 款</small></h2><button class="close round" aria-label="关闭图鉴"><svg><use href="#s-x"/></svg></button></div>
+ <div class="shelf" id="shelf"></div>
+</dialog>
+<dialog id="options" aria-label="调配">
+ <div class="head"><h2>调配手感</h2><button class="close round" aria-label="关闭调配"><svg><use href="#s-x"/></svg></button></div>
+ <div id="mixer"></div>
+ <div class="vol"><label for="volume">音效音量</label><input id="volume" type="range" min="0" max="100" value="72"><output id="loud">72%</output></div>
+ <div class="finish"><button id="natural">恢复原配</button><button id="apply">做好了，开捏</button></div>
+</dialog>
+<script>const assets=@@DATA@@;
+@@SCRIPT@@
+</script>
+</body></html>

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+/index.html -text -diff linguist-generated=true
+*.png binary
+*.webp binary
+*.wav binary
